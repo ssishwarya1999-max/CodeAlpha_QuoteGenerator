@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Quote Generator</title>
+<style>
+:root{--bg:#fdf6ec;--ink:#2b2118;--mut:#7a6a58;--acc:#7b2d26}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1713;--ink:#f1e7d8;--mut:#b3a28d;--acc:#e0a458}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);font-family:Georgia,serif;padding:24px}
+main{max-width:560px;width:100%}
+blockquote{margin:0;font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.4;border-left:4px solid var(--acc);padding-left:20px}
+cite{display:block;margin-top:18px;font-style:normal;color:var(--mut);font-size:1.05rem}
+button{margin-top:36px;padding:12px 24px;font:inherit;font-size:1rem;background:var(--acc);color:var(--bg);border:0;border-radius:999px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style></head><body><main>
+<blockquote id="text" aria-live="polite"></blockquote>
+<cite id="author"></cite>
+<button id="btn">New Quote</button>
+<script>
+const Q=[["The only way to do great work is to love what you do.","Steve Jobs"],["It always seems impossible until it's done.","Nelson Mandela"],["Whether you think you can or you think you can't, you're right.","Henry Ford"],["Well done is better than well said.","Benjamin Franklin"],["The journey of a thousand miles begins with a single step.","Lao Tzu"],["Success is the sum of small efforts repeated day in and day out.","Robert Collier"],["Do what you can, with what you have, where you are.","Theodore Roosevelt"],["Dream big and dare to fail.","Norman Vaughan"],["Knowledge is power.","Francis Bacon"],["Learning never exhausts the mind.","Leonardo da Vinci"]];
+let last=-1;
+function show(){let n;do{n=Math.floor(Math.random()*Q.length)}while(n===last&&Q.length>1);last=n;
+ document.getElementById("text").textContent="\u201C"+Q[n][0]+"\u201D";
+ document.getElementById("author").textContent="\u2014 "+Q[n][1]}
+document.getElementById("btn").onclick=show;show();
+</script></main></body></html>
